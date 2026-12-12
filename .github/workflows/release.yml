@@ -1,0 +1,32 @@
+# Push a tag like v1.1 -> GitHub Release with the production files and the built firmware attached.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the Arm toolchain
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - name: Build the firmware
+        run: make -C firmware
+      - name: Collect files
+        run: |
+          mkdir dist
+          cp production/modbus-sw-gerber.zip "dist/modbus-sw-gerber-${GITHUB_REF_NAME}.zip"
+          cp docs/modbus-sw-schematic.pdf "dist/modbus-sw-schematic-${GITHUB_REF_NAME}.pdf"
+          cp docs/bom.csv "dist/modbus-sw-bom-${GITHUB_REF_NAME}.csv"
+          cp firmware/build/modbus-sw.hex "dist/modbus-sw-firmware-${GITHUB_REF_NAME}.hex"
+          cp firmware/build/modbus-sw.bin "dist/modbus-sw-firmware-${GITHUB_REF_NAME}.bin"
+          (cd firmware && zip -r "../dist/modbus-sw-firmware-src-${GITHUB_REF_NAME}.zip" . -x 'Debug/*' 'Release/*' 'build/*')
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

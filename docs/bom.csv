@@ -1,0 +1,39 @@
+designator,qty,value,package,note_en,note_hu
+U1,1,TPS54231DR,SOIC-8,"Buck regulator, VIN (12-26 V) to 5 V for the RS485 transceiver and the LDO","Kapcsolóüzemű stabilizátor, VIN (12-26V) → 5V az RS485 meghajtónak és az LDO-nak"
+D1,1,SS16,SMA,Reverse polarity protection of the VIN input,Fordított polaritás elleni védelem a VIN bemeneten
+D2,1,SS16,SMA,Buck catch diode,A buck konverter szabadonfutó diódája
+L1,1,47 µH,Würth WE-PD XXL,Buck inductor,A buck konverter tekercse
+"C1, C2",2,10 µF,1210,Buck input capacitors (VIN rated),A buck bemeneti kondenzátorai (VIN-re méretezve)
+"C7a, C7b",2,10 µF,1206,Buck output capacitors (5 V),A buck kimeneti kondenzátorai (5V)
+C4,1,100 nF,0805,TPS54231 bootstrap capacitor (BOOT-PH),TPS54231 bootstrap kondenzátor (BOOT-PH)
+C3,1,56 pF,0805,Compensation,Kompenzáció
+C6,1,1.5 nF,0805,Compensation (with R3),Kompenzáció (R3-mal)
+R3,1,10 k,0805,Compensation (with C6),Kompenzáció (C6-tal)
+C5,1,8.2 nF,0805,Soft start,Lágyindítás
+"R1, R2",2,169 k / 36.5 k,0805,EN divider: input undervoltage lockout,EN osztó: bemeneti alacsony feszültség figyelés
+R4,1,10 k,0805,Output voltage divider (top),Kimeneti feszültségosztó (felső)
+"R5a, R5b",2,2.2 k ∥ 15 k,0805,Output voltage divider (bottom): R5a and R5b in parallel set 5 V,Kimeneti feszültségosztó (alsó): R5a és R5b párhuzamosan állítja be az 5V-ot
+U2,1,LP5907-3.3,SOT-23-5,3.3 V LDO (VDD) for the microcontroller from 5 V,3.3V LDO (VDD) a mikrokontrollernek az 5V-ból
+"C8, C9",2,1 µF,0805,LDO input and output,LDO bemenet és kimenet
+U3,1,STM32F030F4P6,TSSOP-20,"Microcontroller, Modbus RTU slave firmware","Mikrokontroller, Modbus RTU slave firmware"
+"C10, C11",2,100 nF / 4.7 µF,0805,VDD decoupling,VDD hidegítés
+L2,1,Ferrite bead,0805,Filters VDDA (analog supply) from VDD,VDDA (analóg táp) szűrése a VDD-ről
+"C12, C13",2,100 nF / 1 µF,0805,VDDA decoupling,VDDA hidegítés
+R13,1,10 k,0805,BOOT0 pull-down: start from flash,BOOT0 lehúzó ellenállás: indulás a flash-ből
+C14,1,100 nF,0805,NRST filter,NRST szűrés
+U4,1,ULN2803ADW,SOIC-18W,"Relay drivers, with the flyback diodes built in","Relémeghajtók, beépített szabadonfutó diódákkal"
+K1-K8,8,G5NB-1A-E-DC24,G5NB,"Relays, 24 V coil from VIN. With 12 V VIN use the DC12 version","Relék, 24V-os tekercs a VIN-ről. 12V-os VIN esetén a DC12 változat kell"
+"P2, P3",2,6-pin pluggable terminal block,KF142R,"Relay contacts: SW1-4 and SW5-8, each group with its COM","Relékontaktusok: SW1-4 és SW5-8, csoportonként közös COM-mal"
+U5,1,ADM485ARZ,SOIC-8,RS485 transceiver (5 V),RS485 meghajtó (5V)
+C15,1,100 nF,0805,ADM485 decoupling,ADM485 hidegítés
+"R10, R11",2,560 Ω,1206,RS485 bias resistors (A pull-up / B pull-down),RS485 előfeszítő ellenállások (A felhúzó / B lehúzó)
+R12,1,120 Ω,1206,RS485 termination,RS485 lezárás
+"SB1, SB2",2,2-pin header + jumper,2.54 mm,BIAS jumpers: close on one device of the bus only,BIAS jumperek: csak a busz egy eszközén kell zárni
+SB3,1,2-pin header + jumper,2.54 mm,TERM jumper: close on the two devices at the ends of the bus,TERM jumper: a busz két végén lévő eszközön kell zárni
+"J1, J2",2,RJ45 (Molex 0428788410),THT,"Bus IN and OUT: A, B, VIN, GND, 5 V link","Busz IN és OUT: A, B, VIN, GND, 5V-os összekötés"
+D3,1,SS16,SMA,5 V LINK VIN: takes 5 V from the IN cable (only for a module without its own 5 V supply),5V LINK VIN: 5V-ot vesz az IN kábelről (csak saját 5V-os táp nélküli modulnál)
+D4,1,SS16,SMA,5 V LINK VOUT: gives this module's 5 V to the OUT cable,5V LINK VOUT: a modul 5V-ját kiadja az OUT kábelre
+"SB4, SB5",2,2-pin header + jumper,2.54 mm,"5 V LINK jumpers for D3 and D4, open by default","5V LINK jumperek D3-hoz és D4-hez, alapból nyitva"
+P1,1,2 × 3 pin header,2.54 mm,"SWD programming (ST-Link): SWCLK, SWDIO, NRST, 3.3 V, GND","SWD programozás (ST-Link): SWCLK, SWDIO, NRST, 3.3V, GND"
+J3,1,Molex KK 3-pin,2.54 mm,"1-Wire sensor (DS18B20), PA7. Read with the ENABLE_MEASUREMENT firmware option","1-Wire szenzor (DS18B20), PA7. Az ENABLE_MEASUREMENT firmware opcióval olvasható"
+R19,1,4.7 k,0805,1-Wire pull-up,1-Wire felhúzó ellenállás
